@@ -106,6 +106,11 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;backgrou
 [data-theme="dark"] .swap-icon{background:#2d1515;border-color:#7a2020}
 .qbox{background:var(--bg);border:1.5px solid #C40A00;border-radius:var(--r);padding:13px 15px;margin-bottom:.875rem}
 [data-theme="dark"] .qbox{background:#1a1a1a}
+.qmode-row{display:flex;gap:6px;margin-bottom:10px}
+.qmode-btn{flex:1;padding:7px;border:1px solid var(--border);border-radius:9px;background:var(--bg2);color:var(--text3);font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;transition:.15s}
+.qmode-btn.on{background:#C40A00;color:#fff;border-color:#C40A00}
+[data-theme="dark"] .qmode-btn{background:#252525;border-color:#3a3a3a;color:#888}
+.qconv{font-size:11.5px;color:var(--text3);text-align:right;margin:-4px 0 6px}
 .qrow{display:flex;align-items:center;gap:10px}
 .stepper{display:flex;align-items:center;border:1px solid var(--border);border-radius:10px;overflow:hidden}
 [data-theme="dark"] .stepper{border-color:#444}
@@ -295,15 +300,20 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;backgrou
   <div id="cats1" class="ftags"></div>
   <div id="list1"></div>
   <div id="qb1" class="qbox" style="display:none">
+    <div class="qmode-row" id="qModeRow1" style="display:none">
+      <button type="button" class="qmode-btn" id="qModeG1" onclick="setQMode(1,'g')">⚖️ Gramas</button>
+      <button type="button" class="qmode-btn" id="qModeU1" onclick="setQMode(1,'un')">🔢 Unidade</button>
+    </div>
     <div class="qrow">
       <div class="stepper">
         <button class="sbtn" onpointerdown="startAdj(1,-1)" onpointerup="stopAdj()" onpointercancel="stopAdj()">−</button>
-        <input class="sinput" id="q1" type="number" value="100" min="1" max="2000" oninput="calcQ(1)"/>
+        <input class="sinput" id="q1" type="number" value="100" min="1" max="2000" step="1" oninput="calcQ(1)"/>
         <button class="sbtn" onpointerdown="startAdj(1,1)" onpointerup="stopAdj()" onpointercancel="stopAdj()">+</button>
       </div>
-      <span class="qunit">g</span>
+      <span class="qunit" id="qUnitLbl1">g</span>
       <div class="qsum"><div class="qkcal" id="qk1">—</div><div class="qkcal-lbl">kcal</div></div>
     </div>
+    <div class="qconv" id="qConv1"></div>
     <div class="qmacros">
       <div class="qm"><div class="qmv" id="qp1">—</div><div class="qmn">Proteína</div></div>
       <div class="qm"><div class="qmv" id="qc1">—</div><div class="qmn">Carboidrato</div></div>
@@ -332,15 +342,20 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;backgrou
       <button class="banner-btn" onclick="clearB()">Trocar</button>
     </div>
     <div id="qb2" class="qbox">
+      <div class="qmode-row" id="qModeRow2" style="display:none">
+        <button type="button" class="qmode-btn" id="qModeG2" onclick="setQMode(2,'g')">⚖️ Gramas</button>
+        <button type="button" class="qmode-btn" id="qModeU2" onclick="setQMode(2,'un')">🔢 Unidade</button>
+      </div>
       <div class="qrow">
         <div class="stepper">
           <button class="sbtn" onpointerdown="startAdj(2,-1)" onpointerup="stopAdj()" onpointercancel="stopAdj()">−</button>
-          <input class="sinput" id="q2" type="number" value="100" min="1" max="2000" oninput="calcQ(2)"/>
+          <input class="sinput" id="q2" type="number" value="100" min="1" max="2000" step="1" oninput="calcQ(2)"/>
           <button class="sbtn" onpointerdown="startAdj(2,1)" onpointerup="stopAdj()" onpointercancel="stopAdj()">+</button>
         </div>
-        <span class="qunit">g</span>
+        <span class="qunit" id="qUnitLbl2">g</span>
         <div class="qsum"><div class="qkcal" id="qk2">—</div><div class="qkcal-lbl">kcal</div></div>
       </div>
+      <div class="qconv" id="qConv2"></div>
       <div class="qmacros">
         <div class="qm"><div class="qmv" id="qp2">—</div><div class="qmn">Proteína</div></div>
         <div class="qm"><div class="qmv" id="qc2">—</div><div class="qmn">Carboidrato</div></div>
@@ -378,15 +393,20 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;backgrou
   </div>
   <div id="listLog"></div>
   <div id="qbLog" class="qbox" style="display:none">
+    <div class="qmode-row" id="qModeRowLog" style="display:none">
+      <button type="button" class="qmode-btn" id="qModeGLog" onclick="setQMode(0,'g')">⚖️ Gramas</button>
+      <button type="button" class="qmode-btn" id="qModeULog" onclick="setQMode(0,'un')">🔢 Unidade</button>
+    </div>
     <div class="qrow">
       <div class="stepper">
         <button class="sbtn" onpointerdown="startAdj(0,-1)" onpointerup="stopAdj()" onpointercancel="stopAdj()">−</button>
-        <input class="sinput" id="qLog" type="number" value="100" min="1" max="3000" oninput="calcQLog()"/>
+        <input class="sinput" id="qLog" type="number" value="100" min="1" max="3000" step="1" oninput="calcQLog()"/>
         <button class="sbtn" onpointerdown="startAdj(0,1)" onpointerup="stopAdj()" onpointercancel="stopAdj()">+</button>
       </div>
-      <span class="qunit">g</span>
+      <span class="qunit" id="qUnitLblLog">g</span>
       <div class="qsum"><div class="qkcal" id="qkLog">—</div><div class="qkcal-lbl">kcal</div></div>
     </div>
+    <div class="qconv" id="qConvLog"></div>
     <button class="btn-brand" onclick="addLog()" style="margin-top:10px">+ Adicionar</button>
   </div>
   <div class="divider"></div>
@@ -486,12 +506,12 @@ const TACO=[
   {e:"🌽",n:"Milho, verde, enlatado, drenado",cal:98,p:3.2,c:17.1,f:2.4,g:"carboidrato"},
   {e:"🌾",n:"Mingau tradicional, pó",cal:373,p:0.6,c:89.3,f:0.4,g:"carboidrato"},
   {e:"🌾",n:"Pamonha, barra para cozimento, pré-cozida",cal:171,p:2.6,c:30.7,f:4.8,g:"carboidrato"},
-  {e:"🌾",n:"Pão, aveia, forma",cal:343,p:12.3,c:59.6,f:5.7,g:"carboidrato"},
+  {e:"🌾",n:"Pão, aveia, forma",cal:343,p:12.3,c:59.6,f:5.7,g:"carboidrato",u:25,un:"fatia"},
   {e:"🌱",n:"Pão, de soja",cal:309,p:11.3,c:56.5,f:3.6,g:"carboidrato"},
   {e:"🌾",n:"Pão, glúten, forma",cal:253,p:12.0,c:44.1,f:2.7,g:"carboidrato"},
   {e:"🌽",n:"Pão, milho, forma",cal:292,p:8.3,c:56.4,f:3.1,g:"carboidrato"},
-  {e:"🌾",n:"Pão, trigo, forma, integral",cal:253,p:9.4,c:49.9,f:3.7,g:"carboidrato"},
-  {e:"🌾",n:"Pão, trigo, francês",cal:300,p:8.0,c:58.6,f:3.1,g:"carboidrato"},
+  {e:"🌾",n:"Pão, trigo, forma, integral",cal:253,p:9.4,c:49.9,f:3.7,g:"carboidrato",u:25,un:"fatia"},
+  {e:"🌾",n:"Pão, trigo, francês",cal:300,p:8.0,c:58.6,f:3.1,g:"carboidrato",u:50,un:"unidade"},
   {e:"🌾",n:"Pão, trigo, sovado",cal:311,p:8.4,c:61.5,f:2.8,g:"carboidrato"},
   {e:"🥩",n:"Pastel, de carne, cru",cal:289,p:10.7,c:42.0,f:8.8,g:"carboidrato"},
   {e:"🥩",n:"Pastel, de carne, frito",cal:388,p:10.1,c:43.8,f:20.1,g:"carboidrato"},
@@ -613,14 +633,14 @@ const TACO=[
   {e:"🍎",n:"Ameixa, crua",cal:52,p:0.8,c:13.9,f:0.0,g:"carboidrato"},
   {e:"🍎",n:"Ameixa, em calda, enlatada, drenada",cal:177,p:1.0,c:47.7,f:0.3,g:"carboidrato"},
   {e:"🍎",n:"Atemóia, crua",cal:97,p:1.0,c:25.3,f:0.3,g:"carboidrato"},
-  {e:"🍌",n:"Banana, da terra, crua",cal:128,p:1.4,c:33.7,f:0.2,g:"carboidrato"},
+  {e:"🍌",n:"Banana, da terra, crua",cal:128,p:1.4,c:33.7,f:0.2,g:"carboidrato",u:130,un:"unidade"},
   {e:"🍌",n:"Banana, doce em barra",cal:280,p:2.2,c:75.7,f:0.1,g:"carboidrato"},
-  {e:"🍌",n:"Banana, figo, crua",cal:105,p:1.1,c:27.8,f:0.1,g:"carboidrato"},
-  {e:"🍌",n:"Banana, maçã, crua",cal:87,p:1.8,c:22.3,f:0.1,g:"carboidrato"},
-  {e:"🍌",n:"Banana, nanica, crua",cal:92,p:1.4,c:23.8,f:0.1,g:"carboidrato"},
-  {e:"🍌",n:"Banana, ouro, crua",cal:112,p:1.5,c:29.3,f:0.2,g:"carboidrato"},
-  {e:"🍌",n:"Banana, pacova, crua",cal:78,p:1.2,c:20.3,f:0.1,g:"carboidrato"},
-  {e:"🍌",n:"Banana, prata, crua",cal:98,p:1.3,c:26.0,f:0.1,g:"carboidrato"},
+  {e:"🍌",n:"Banana, figo, crua",cal:105,p:1.1,c:27.8,f:0.1,g:"carboidrato",u:35,un:"unidade"},
+  {e:"🍌",n:"Banana, maçã, crua",cal:87,p:1.8,c:22.3,f:0.1,g:"carboidrato",u:70,un:"unidade"},
+  {e:"🍌",n:"Banana, nanica, crua",cal:92,p:1.4,c:23.8,f:0.1,g:"carboidrato",u:100,un:"unidade"},
+  {e:"🍌",n:"Banana, ouro, crua",cal:112,p:1.5,c:29.3,f:0.2,g:"carboidrato",u:40,un:"unidade"},
+  {e:"🍌",n:"Banana, pacova, crua",cal:78,p:1.2,c:20.3,f:0.1,g:"carboidrato",u:110,un:"unidade"},
+  {e:"🍌",n:"Banana, prata, crua",cal:98,p:1.3,c:26.0,f:0.1,g:"carboidrato",u:60,un:"unidade"},
   {e:"🍎",n:"Cacau, cru",cal:74,p:1.0,c:19.4,f:0.1,g:"carboidrato"},
   {e:"🥭",n:"Cajá-Manga, cru",cal:46,p:1.3,c:11.4,f:0.0,g:"carboidrato"},
   {e:"🍎",n:"Cajá, polpa, congelada",cal:26,p:0.6,c:6.4,f:0.2,g:"carboidrato"},
@@ -645,31 +665,31 @@ const TACO=[
   {e:"🍎",n:"Jaca, crua",cal:88,p:1.4,c:22.5,f:0.3,g:"carboidrato"},
   {e:"🍎",n:"Jambo, cru",cal:27,p:0.9,c:6.5,f:0.1,g:"carboidrato"},
   {e:"🍯",n:"Jamelão, cru",cal:41,p:0.5,c:10.6,f:0.1,g:"carboidrato"},
-  {e:"🍎",n:"Kiwi, cru",cal:51,p:1.3,c:11.5,f:0.6,g:"carboidrato"},
-  {e:"🍊",n:"Laranja, baía, crua",cal:45,p:1.0,c:11.5,f:0.1,g:"carboidrato"},
+  {e:"🍎",n:"Kiwi, cru",cal:51,p:1.3,c:11.5,f:0.6,g:"carboidrato",u:70,un:"unidade"},
+  {e:"🍊",n:"Laranja, baía, crua",cal:45,p:1.0,c:11.5,f:0.1,g:"carboidrato",u:180,un:"unidade"},
   {e:"🍊",n:"Laranja, baía, suco",cal:37,p:0.7,c:8.7,f:0.0,g:"carboidrato"},
-  {e:"🍊",n:"Laranja, da terra, crua",cal:52,p:1.1,c:12.9,f:0.2,g:"carboidrato"},
+  {e:"🍊",n:"Laranja, da terra, crua",cal:52,p:1.1,c:12.9,f:0.2,g:"carboidrato",u:180,un:"unidade"},
   {e:"🍊",n:"Laranja, da terra, suco",cal:41,p:0.7,c:9.6,f:0.1,g:"carboidrato"},
-  {e:"🍊",n:"Laranja, lima, crua",cal:46,p:1.1,c:11.5,f:0.1,g:"carboidrato"},
+  {e:"🍊",n:"Laranja, lima, crua",cal:46,p:1.1,c:11.5,f:0.1,g:"carboidrato",u:150,un:"unidade"},
   {e:"🍊",n:"Laranja, lima, suco",cal:39,p:0.7,c:9.2,f:0.1,g:"carboidrato"},
-  {e:"🍊",n:"Laranja, pêra, crua",cal:37,p:1.0,c:8.9,f:0.1,g:"carboidrato"},
+  {e:"🍊",n:"Laranja, pêra, crua",cal:37,p:1.0,c:8.9,f:0.1,g:"carboidrato",u:170,un:"unidade"},
   {e:"🍊",n:"Laranja, pêra, suco",cal:33,p:0.7,c:7.6,f:0.1,g:"carboidrato"},
-  {e:"🍊",n:"Laranja, valência, crua",cal:46,p:0.8,c:11.7,f:0.2,g:"carboidrato"},
+  {e:"🍊",n:"Laranja, valência, crua",cal:46,p:0.8,c:11.7,f:0.2,g:"carboidrato",u:180,un:"unidade"},
   {e:"🍊",n:"Laranja, valência, suco",cal:36,p:0.5,c:8.6,f:0.1,g:"carboidrato"},
   {e:"🍎",n:"Limão, cravo, suco",cal:14,p:0.3,c:5.2,f:0.0,g:"carboidrato"},
   {e:"🍎",n:"Limão, galego, suco",cal:22,p:0.6,c:7.3,f:0.1,g:"carboidrato"},
   {e:"🍎",n:"Limão, tahiti, cru",cal:32,p:0.9,c:11.1,f:0.1,g:"carboidrato"},
-  {e:"🍎",n:"Maçã, Argentina, com casca, crua",cal:62,p:0.2,c:16.6,f:0.2,g:"carboidrato"},
-  {e:"🍎",n:"Maçã, Fuji, com casca, crua",cal:56,p:0.3,c:15.2,f:0.0,g:"carboidrato"},
+  {e:"🍎",n:"Maçã, Argentina, com casca, crua",cal:62,p:0.2,c:16.6,f:0.2,g:"carboidrato",u:130,un:"unidade"},
+  {e:"🍎",n:"Maçã, Fuji, com casca, crua",cal:56,p:0.3,c:15.2,f:0.0,g:"carboidrato",u:130,un:"unidade"},
   {e:"🍎",n:"Macaúba, crua",cal:404,p:2.1,c:13.9,f:40.7,g:"gordura"},
   {e:"🍎",n:"Mamão, doce em calda, drenado",cal:196,p:0.2,c:54.0,f:0.1,g:"carboidrato"},
-  {e:"🍎",n:"Mamão, Formosa, cru",cal:45,p:0.8,c:11.6,f:0.1,g:"carboidrato"},
-  {e:"🍎",n:"Mamão, Papaia, cru",cal:40,p:0.5,c:10.4,f:0.1,g:"carboidrato"},
+  {e:"🍎",n:"Mamão, Formosa, cru",cal:45,p:0.8,c:11.6,f:0.1,g:"carboidrato",u:150,un:"fatia"},
+  {e:"🍎",n:"Mamão, Papaia, cru",cal:40,p:0.5,c:10.4,f:0.1,g:"carboidrato",u:150,un:"metade"},
   {e:"🍎",n:"Mamão verde, doce em calda, drenado",cal:209,p:0.3,c:57.6,f:0.1,g:"carboidrato"},
-  {e:"🥭",n:"Manga, Haden, crua",cal:64,p:0.4,c:16.7,f:0.3,g:"carboidrato"},
-  {e:"🥭",n:"Manga, Palmer, crua",cal:72,p:0.4,c:19.4,f:0.2,g:"carboidrato"},
+  {e:"🥭",n:"Manga, Haden, crua",cal:64,p:0.4,c:16.7,f:0.3,g:"carboidrato",u:220,un:"unidade"},
+  {e:"🥭",n:"Manga, Palmer, crua",cal:72,p:0.4,c:19.4,f:0.2,g:"carboidrato",u:220,un:"unidade"},
   {e:"🥭",n:"Manga, polpa, congelada",cal:48,p:0.4,c:12.5,f:0.2,g:"carboidrato"},
-  {e:"🥭",n:"Manga, Tommy Atkins, crua",cal:51,p:0.9,c:12.8,f:0.2,g:"carboidrato"},
+  {e:"🥭",n:"Manga, Tommy Atkins, crua",cal:51,p:0.9,c:12.8,f:0.2,g:"carboidrato",u:200,un:"unidade"},
   {e:"🍈",n:"Maracujá, cru",cal:68,p:2.0,c:12.3,f:2.1,g:"carboidrato"},
   {e:"🍈",n:"Maracujá, polpa, congelada",cal:39,p:0.8,c:9.6,f:0.2,g:"carboidrato"},
   {e:"🍈",n:"Maracujá, suco concentrado, envasado",cal:42,p:0.8,c:9.6,f:0.2,g:"carboidrato"},
@@ -677,12 +697,12 @@ const TACO=[
   {e:"🍯",n:"Melão, cru",cal:29,p:0.7,c:7.5,f:0.0,g:"carboidrato"},
   {e:"🍎",n:"Mexerica, Murcote, crua",cal:58,p:0.9,c:14.9,f:0.1,g:"carboidrato"},
   {e:"🍎",n:"Mexerica, Rio, crua",cal:37,p:0.7,c:9.3,f:0.1,g:"carboidrato"},
-  {e:"🍓",n:"Morango, cru",cal:30,p:0.9,c:6.8,f:0.3,g:"carboidrato"},
+  {e:"🍓",n:"Morango, cru",cal:30,p:0.9,c:6.8,f:0.3,g:"carboidrato",u:12,un:"unidade"},
   {e:"🍐",n:"Nêspera, crua",cal:42,p:0.3,c:11.5,f:0.0,g:"carboidrato"},
   {e:"🍎",n:"Pequi, cru",cal:205,p:2.3,c:13.0,f:18.0,g:"carboidrato"},
   {e:"🍐",n:"Pêra, Park, crua",cal:61,p:0.2,c:16.1,f:0.2,g:"carboidrato"},
   {e:"🍐",n:"Pêra, Williams, crua",cal:53,p:0.6,c:14.0,f:0.1,g:"carboidrato"},
-  {e:"🍎",n:"Pêssego, Aurora, cru",cal:36,p:0.8,c:9.3,f:0.0,g:"carboidrato"},
+  {e:"🍎",n:"Pêssego, Aurora, cru",cal:36,p:0.8,c:9.3,f:0.0,g:"carboidrato",u:100,un:"unidade"},
   {e:"🍎",n:"Pêssego, enlatado, em calda",cal:63,p:0.7,c:16.9,f:0.0,g:"carboidrato"},
   {e:"🍎",n:"Pinha, crua",cal:88,p:1.5,c:22.4,f:0.3,g:"carboidrato"},
   {e:"🍎",n:"Pitanga, crua",cal:41,p:0.9,c:10.2,f:0.2,g:"carboidrato"},
@@ -694,8 +714,8 @@ const TACO=[
   {e:"🍎",n:"Tucumã, cru",cal:262,p:2.1,c:26.5,f:19.1,g:"carboidrato"},
   {e:"🍎",n:"Umbu, cru",cal:37,p:0.8,c:9.4,f:0.0,g:"carboidrato"},
   {e:"🍎",n:"Umbu, polpa, congelada",cal:34,p:0.5,c:8.8,f:0.1,g:"carboidrato"},
-  {e:"🍇",n:"Uva, Itália, crua",cal:53,p:0.7,c:13.6,f:0.2,g:"carboidrato"},
-  {e:"🍇",n:"Uva, Rubi, crua",cal:49,p:0.6,c:12.7,f:0.2,g:"carboidrato"},
+  {e:"🍇",n:"Uva, Itália, crua",cal:53,p:0.7,c:13.6,f:0.2,g:"carboidrato",u:8,un:"grão"},
+  {e:"🍇",n:"Uva, Rubi, crua",cal:49,p:0.6,c:12.7,f:0.2,g:"carboidrato",u:6,un:"grão"},
   {e:"🍇",n:"Uva, suco concentrado, envasado",cal:58,p:0.0,c:14.7,f:0.0,g:"carboidrato"},
   {e:"🫒",n:"Azeite, de dendê",cal:884,p:0.0,c:0.0,f:100.0,g:"gordura"},
   {e:"🫒",n:"Azeite, de oliva, extra virgem",cal:884,p:0.0,c:0.0,f:100.0,g:"gordura"},
@@ -920,12 +940,12 @@ const TACO=[
   {e:"🍊",n:"Refrigerante, tipo laranja",cal:46,p:0.0,c:11.8,f:0.0,g:"carboidrato"},
   {e:"🥤",n:"Refrigerante, tipo limão",cal:40,p:0.0,c:10.3,f:0.0,g:"carboidrato"},
   {e:"🧀",n:"Omelete, de queijo",cal:268,p:15.6,c:0.4,f:22.0,g:"gordura"},
-  {e:"🥚",n:"Ovo, de codorna, inteiro, cru",cal:177,p:13.7,c:0.8,f:12.7,g:"proteina"},
+  {e:"🥚",n:"Ovo, de codorna, inteiro, cru",cal:177,p:13.7,c:0.8,f:12.7,g:"proteina",u:9,un:"ovo"},
   {e:"🍗",n:"Ovo, de galinha, clara, cozida/10minutos",cal:59,p:13.4,c:0.0,f:0.1,g:"proteina"},
   {e:"🍗",n:"Ovo, de galinha, gema, cozida/10minutos",cal:353,p:15.9,c:1.6,f:30.8,g:"gordura"},
-  {e:"🍗",n:"Ovo, de galinha, inteiro, cozido/10minutos",cal:146,p:13.3,c:0.6,f:9.5,g:"proteina"},
-  {e:"🍗",n:"Ovo, de galinha, inteiro, cru",cal:143,p:13.0,c:1.6,f:8.9,g:"proteina"},
-  {e:"🍗",n:"Ovo, de galinha, inteiro, frito",cal:240,p:15.6,c:1.2,f:18.6,g:"proteina"},
+  {e:"🍗",n:"Ovo, de galinha, inteiro, cozido/10minutos",cal:146,p:13.3,c:0.6,f:9.5,g:"proteina",u:50,un:"ovo"},
+  {e:"🍗",n:"Ovo, de galinha, inteiro, cru",cal:143,p:13.0,c:1.6,f:8.9,g:"proteina",u:50,un:"ovo"},
+  {e:"🍗",n:"Ovo, de galinha, inteiro, frito",cal:240,p:15.6,c:1.2,f:18.6,g:"proteina",u:50,un:"ovo"},
   {e:"🍬",n:"Achocolatado, pó",cal:401,p:4.2,c:91.2,f:2.2,g:"carboidrato"},
   {e:"🍬",n:"Açúcar, cristal",cal:387,p:0.3,c:99.6,f:0.0,g:"carboidrato"},
   {e:"🍬",n:"Açúcar, mascavo",cal:369,p:0.8,c:94.5,f:0.1,g:"carboidrato"},
@@ -1032,47 +1052,47 @@ const TACO=[
   {e:"🌰",n:"Noz, crua",cal:620,p:14.0,c:18.4,f:59.4,g:"gordura"},
 
   // ALIMENTOS LIVRES / INDUSTRIALIZADOS — valores médios aproximados (não são da tabela TACO)
-  {e:"🍕",n:"Pizza, mussarela, fatia",cal:250,p:11.0,c:30.0,f:9.0,g:"livre",est:1},
-  {e:"🍕",n:"Pizza, calabresa, fatia",cal:265,p:12.0,c:29.0,f:11.0,g:"livre",est:1},
-  {e:"🍕",n:"Pizza, quatro queijos, fatia",cal:285,p:14.0,c:27.0,f:14.0,g:"livre",est:1},
-  {e:"🍕",n:"Pizza, portuguesa, fatia",cal:240,p:12.0,c:28.0,f:9.0,g:"livre",est:1},
-  {e:"🍕",n:"Pizza, chocolate, fatia",cal:320,p:7.0,c:45.0,f:13.0,g:"livre",est:1},
-  {e:"🍕",n:"Pizza, borda recheada, catupiry",cal:275,p:11.0,c:30.0,f:12.0,g:"livre",est:1},
+  {e:"🍕",n:"Pizza, mussarela, fatia",cal:250,p:11.0,c:30.0,f:9.0,g:"livre",est:1,u:100,un:"fatia"},
+  {e:"🍕",n:"Pizza, calabresa, fatia",cal:265,p:12.0,c:29.0,f:11.0,g:"livre",est:1,u:100,un:"fatia"},
+  {e:"🍕",n:"Pizza, quatro queijos, fatia",cal:285,p:14.0,c:27.0,f:14.0,g:"livre",est:1,u:100,un:"fatia"},
+  {e:"🍕",n:"Pizza, portuguesa, fatia",cal:240,p:12.0,c:28.0,f:9.0,g:"livre",est:1,u:100,un:"fatia"},
+  {e:"🍕",n:"Pizza, chocolate, fatia",cal:320,p:7.0,c:45.0,f:13.0,g:"livre",est:1,u:100,un:"fatia"},
+  {e:"🍕",n:"Pizza, borda recheada, catupiry",cal:275,p:11.0,c:30.0,f:12.0,g:"livre",est:1,u:100,un:"fatia"},
   {e:"🍇",n:"Açaí, polpa pura, sem açúcar",cal:58,p:0.8,c:6.2,f:3.9,g:"livre",est:1},
-  {e:"🍨",n:"Açaí, tigela, com granola e banana",cal:110,p:1.5,c:18.0,f:3.5,g:"livre",est:1},
-  {e:"🍨",n:"Açaí, tigela, com leite condensado e granola",cal:150,p:2.0,c:24.0,f:5.0,g:"livre",est:1},
-  {e:"🥟",n:"Coxinha de frango, assada",cal:210,p:11.0,c:26.0,f:7.0,g:"livre",est:1},
-  {e:"🥟",n:"Risole de carne, frito",cal:260,p:7.0,c:25.0,f:14.0,g:"livre",est:1},
-  {e:"🥟",n:"Kibe, frito",cal:250,p:10.0,c:20.0,f:14.0,g:"livre",est:1},
-  {e:"🥟",n:"Bolinha de queijo, frita",cal:300,p:9.0,c:22.0,f:19.0,g:"livre",est:1},
-  {e:"🥟",n:"Empada de frango",cal:270,p:8.0,c:25.0,f:16.0,g:"livre",est:1},
-  {e:"🥟",n:"Esfirra de carne, aberta",cal:260,p:11.0,c:30.0,f:10.0,g:"livre",est:1},
-  {e:"🥟",n:"Croquete de carne, frito",cal:275,p:10.0,c:22.0,f:16.0,g:"livre",est:1},
-  {e:"🍔",n:"Hambúrguer, com queijo, fast-food",cal:260,p:13.0,c:22.0,f:13.0,g:"livre",est:1},
-  {e:"🍔",n:"Hambúrguer, duplo com bacon, fast-food",cal:300,p:16.0,c:20.0,f:18.0,g:"livre",est:1},
+  {e:"🍨",n:"Açaí, tigela, com granola e banana",cal:110,p:1.5,c:18.0,f:3.5,g:"livre",est:1,u:300,un:"tigela"},
+  {e:"🍨",n:"Açaí, tigela, com leite condensado e granola",cal:150,p:2.0,c:24.0,f:5.0,g:"livre",est:1,u:300,un:"tigela"},
+  {e:"🥟",n:"Coxinha de frango, assada",cal:210,p:11.0,c:26.0,f:7.0,g:"livre",est:1,u:60,un:"unidade"},
+  {e:"🥟",n:"Risole de carne, frito",cal:260,p:7.0,c:25.0,f:14.0,g:"livre",est:1,u:40,un:"unidade"},
+  {e:"🥟",n:"Kibe, frito",cal:250,p:10.0,c:20.0,f:14.0,g:"livre",est:1,u:50,un:"unidade"},
+  {e:"🥟",n:"Bolinha de queijo, frita",cal:300,p:9.0,c:22.0,f:19.0,g:"livre",est:1,u:20,un:"unidade"},
+  {e:"🥟",n:"Empada de frango",cal:270,p:8.0,c:25.0,f:16.0,g:"livre",est:1,u:60,un:"unidade"},
+  {e:"🥟",n:"Esfirra de carne, aberta",cal:260,p:11.0,c:30.0,f:10.0,g:"livre",est:1,u:60,un:"unidade"},
+  {e:"🥟",n:"Croquete de carne, frito",cal:275,p:10.0,c:22.0,f:16.0,g:"livre",est:1,u:35,un:"unidade"},
+  {e:"🍔",n:"Hambúrguer, com queijo, fast-food",cal:260,p:13.0,c:22.0,f:13.0,g:"livre",est:1,u:180,un:"unidade"},
+  {e:"🍔",n:"Hambúrguer, duplo com bacon, fast-food",cal:300,p:16.0,c:20.0,f:18.0,g:"livre",est:1,u:220,un:"unidade"},
   {e:"🍟",n:"Batata frita, fast-food",cal:320,p:3.5,c:41.0,f:16.0,g:"livre",est:1},
-  {e:"🍗",n:"Nuggets de frango, fritos",cal:296,p:15.0,c:17.0,f:19.0,g:"livre",est:1},
-  {e:"🌭",n:"Cachorro-quente, completo",cal:240,p:9.0,c:22.0,f:13.0,g:"livre",est:1},
-  {e:"🥤",n:"Milk-shake, chocolate",cal:165,p:3.5,c:24.0,f:6.0,g:"livre",est:1},
-  {e:"🍫",n:"Brigadeiro, tradicional",cal:410,p:4.0,c:62.0,f:16.0,g:"livre",est:1},
-  {e:"🥥",n:"Beijinho, coco",cal:400,p:3.0,c:65.0,f:15.0,g:"livre",est:1},
-  {e:"🍫",n:"Brownie, chocolate",cal:460,p:5.5,c:52.0,f:26.0,g:"livre",est:1},
-  {e:"🍩",n:"Donut, coberto com chocolate",cal:420,p:5.0,c:51.0,f:21.0,g:"livre",est:1},
-  {e:"🍨",n:"Sorvete, massa, chocolate",cal:210,p:3.8,c:24.0,f:11.0,g:"livre",est:1},
-  {e:"🍦",n:"Sorvete, casquinha, baunilha",cal:195,p:3.5,c:25.0,f:9.0,g:"livre",est:1},
-  {e:"🍮",n:"Pudim de leite",cal:245,p:5.0,c:38.0,f:8.0,g:"livre",est:1},
-  {e:"🥧",n:"Torta de limão",cal:300,p:4.0,c:38.0,f:15.0,g:"livre",est:1},
-  {e:"🥨",n:"Churros, recheado com doce de leite",cal:380,p:5.0,c:48.0,f:18.0,g:"livre",est:1},
-  {e:"🎂",n:"Bolo, chocolate, confeitaria, com cobertura",cal:400,p:5.0,c:48.0,f:21.0,g:"livre",est:1},
-  {e:"🧀",n:"Pão de queijo",cal:380,p:9.0,c:34.0,f:23.0,g:"livre",est:1},
-  {e:"🥐",n:"Croissant",cal:406,p:8.0,c:45.0,f:21.0,g:"livre",est:1},
-  {e:"🥤",n:"Refrigerante, cola",cal:42,p:0.0,c:10.5,f:0.0,g:"livre",est:1},
-  {e:"🥤",n:"Refrigerante, guaraná",cal:40,p:0.0,c:10.0,f:0.0,g:"livre",est:1},
-  {e:"🧃",n:"Suco, caixinha, adoçado",cal:48,p:0.0,c:12.0,f:0.0,g:"livre",est:1},
-  {e:"🍺",n:"Cerveja, pilsen",cal:43,p:0.5,c:3.6,f:0.0,g:"livre",est:1},
-  {e:"🍷",n:"Vinho, tinto, seco",cal:85,p:0.1,c:2.6,f:0.0,g:"livre",est:1},
-  {e:"🥫",n:"Energético",cal:45,p:0.0,c:11.0,f:0.0,g:"livre",est:1},
-  {e:"🍹",n:"Caipirinha",cal:140,p:0.0,c:17.0,f:0.1,g:"livre",est:1}
+  {e:"🍗",n:"Nuggets de frango, fritos",cal:296,p:15.0,c:17.0,f:19.0,g:"livre",est:1,u:16,un:"unidade"},
+  {e:"🌭",n:"Cachorro-quente, completo",cal:240,p:9.0,c:22.0,f:13.0,g:"livre",est:1,u:150,un:"unidade"},
+  {e:"🥤",n:"Milk-shake, chocolate",cal:165,p:3.5,c:24.0,f:6.0,g:"livre",est:1,u:300,un:"copo"},
+  {e:"🍫",n:"Brigadeiro, tradicional",cal:410,p:4.0,c:62.0,f:16.0,g:"livre",est:1,u:20,un:"unidade"},
+  {e:"🥥",n:"Beijinho, coco",cal:400,p:3.0,c:65.0,f:15.0,g:"livre",est:1,u:20,un:"unidade"},
+  {e:"🍫",n:"Brownie, chocolate",cal:460,p:5.5,c:52.0,f:26.0,g:"livre",est:1,u:50,un:"fatia"},
+  {e:"🍩",n:"Donut, coberto com chocolate",cal:420,p:5.0,c:51.0,f:21.0,g:"livre",est:1,u:60,un:"unidade"},
+  {e:"🍨",n:"Sorvete, massa, chocolate",cal:210,p:3.8,c:24.0,f:11.0,g:"livre",est:1,u:60,un:"bola"},
+  {e:"🍦",n:"Sorvete, casquinha, baunilha",cal:195,p:3.5,c:25.0,f:9.0,g:"livre",est:1,u:80,un:"casquinha"},
+  {e:"🍮",n:"Pudim de leite",cal:245,p:5.0,c:38.0,f:8.0,g:"livre",est:1,u:100,un:"fatia"},
+  {e:"🥧",n:"Torta de limão",cal:300,p:4.0,c:38.0,f:15.0,g:"livre",est:1,u:100,un:"fatia"},
+  {e:"🥨",n:"Churros, recheado com doce de leite",cal:380,p:5.0,c:48.0,f:18.0,g:"livre",est:1,u:50,un:"unidade"},
+  {e:"🎂",n:"Bolo, chocolate, confeitaria, com cobertura",cal:400,p:5.0,c:48.0,f:21.0,g:"livre",est:1,u:80,un:"fatia"},
+  {e:"🧀",n:"Pão de queijo",cal:380,p:9.0,c:34.0,f:23.0,g:"livre",est:1,u:30,un:"unidade"},
+  {e:"🥐",n:"Croissant",cal:406,p:8.0,c:45.0,f:21.0,g:"livre",est:1,u:60,un:"unidade"},
+  {e:"🥤",n:"Refrigerante, cola",cal:42,p:0.0,c:10.5,f:0.0,g:"livre",est:1,u:350,un:"lata"},
+  {e:"🥤",n:"Refrigerante, guaraná",cal:40,p:0.0,c:10.0,f:0.0,g:"livre",est:1,u:350,un:"lata"},
+  {e:"🧃",n:"Suco, caixinha, adoçado",cal:48,p:0.0,c:12.0,f:0.0,g:"livre",est:1,u:200,un:"caixinha"},
+  {e:"🍺",n:"Cerveja, pilsen",cal:43,p:0.5,c:3.6,f:0.0,g:"livre",est:1,u:350,un:"lata"},
+  {e:"🍷",n:"Vinho, tinto, seco",cal:85,p:0.1,c:2.6,f:0.0,g:"livre",est:1,u:150,un:"taça"},
+  {e:"🥫",n:"Energético",cal:45,p:0.0,c:11.0,f:0.0,g:"livre",est:1,u:250,un:"lata"},
+  {e:"🍹",n:"Caipirinha",cal:140,p:0.0,c:17.0,f:0.1,g:"livre",est:1,u:300,un:"copo"}
 ];
 </script>
 <script>
@@ -1081,6 +1101,7 @@ var TACO_DATA = null; // will be set below
 
 // STATE
 var selA=null, selB=null, selLog=null;
+var qMode1='g', qMode2='g', qModeLog='g';
 var showAll1=false, showAll2=false, showAllLog=false;
 var q1Str='', q2Str='', sLogStr='';
 var catF1='', catF2='';
@@ -1098,11 +1119,18 @@ function startAdj(which,dir){
   _adjT=setTimeout(function(){_adjI=setInterval(function(){doAdj(which,dir);},80);},350);
 }
 function stopAdj(){clearTimeout(_adjT);clearInterval(_adjI);}
+function qSuf(which){return which===1?'1':which===2?'2':'Log';}
+function qModeOf(which){return which===1?qMode1:which===2?qMode2:qModeLog;}
 function doAdj(which,dir){
-  var el;
-  if(which===1){el=document.getElementById('q1');el.value=Math.max(1,Math.min(2000,(parseInt(el.value)||100)+dir*5));calcQ(1);}
-  else if(which===2){el=document.getElementById('q2');el.value=Math.max(1,Math.min(2000,(parseInt(el.value)||100)+dir*5));calcQ(2);}
-  else{el=document.getElementById('qLog');el.value=Math.max(1,Math.min(3000,(parseInt(el.value)||100)+dir*5));calcQLog();}
+  var el=document.getElementById('q'+qSuf(which));
+  var mode=qModeOf(which);
+  var step=mode==='un'?0.5:5;
+  var minV=mode==='un'?0.5:1;
+  var maxV=mode==='un'?20:(which===0?3000:2000);
+  var cur=parseFloat(el.value)||minV;
+  var next=Math.round(Math.max(minV,Math.min(maxV,cur+dir*step))*10)/10;
+  el.value=next;
+  if(which===1) calcQ(1); else if(which===2) calcQ(2); else calcQLog();
 }
 
 // BOOT
@@ -1192,6 +1220,44 @@ function mac(food,g){
     f: Math.round(food.f*r*10)/10
   };
 }
+function gramsOf(which){
+  var food=which===1?selA:which===2?selB:selLog;
+  if(!food) return 0;
+  var mode=qModeOf(which);
+  var el=document.getElementById('q'+qSuf(which));
+  var raw=parseFloat(el.value)||(mode==='un'?1:100);
+  return mode==='un' ? Math.round(raw*food.u) : raw;
+}
+function setupQMode(which,food){
+  var suf=qSuf(which);
+  var row=document.getElementById('qModeRow'+suf);
+  if(food && food.u){
+    row.style.display='';
+    setQMode(which,'un');
+  } else {
+    row.style.display='none';
+    setQMode(which,'g');
+  }
+}
+function setQMode(which,mode){
+  var food=which===1?selA:which===2?selB:selLog;
+  if(!food) return;
+  if(which===1) qMode1=mode; else if(which===2) qMode2=mode; else qModeLog=mode;
+  var suf=qSuf(which);
+  var input=document.getElementById('q'+suf);
+  var unitLbl=document.getElementById('qUnitLbl'+suf);
+  var btnG=document.getElementById('qModeG'+suf), btnU=document.getElementById('qModeU'+suf);
+  if(mode==='un'){
+    input.value='1'; input.step='0.5'; input.min='0.5'; input.max='20';
+    unitLbl.textContent=food.un||'un';
+    if(btnG)btnG.classList.remove('on'); if(btnU)btnU.classList.add('on');
+  } else {
+    input.value='100'; input.step='1'; input.min='1'; input.max=which===0?'3000':'2000';
+    unitLbl.textContent='g';
+    if(btnG)btnG.classList.add('on'); if(btnU)btnU.classList.remove('on');
+  }
+  if(which===1) calcQ(1); else if(which===2) calcQ(2); else calcQLog();
+}
 function showToast(msg){
   var el=document.getElementById('toast');
   el.textContent=msg;
@@ -1265,7 +1331,7 @@ function pickA(i){
   document.getElementById('step2').style.display='';
   document.getElementById('ban1e').textContent=selA.e;
   document.getElementById('ban1t').textContent=selA.n;
-  calcQ(1);
+  setupQMode(1,selA);
   buildCats('cats2');
   renderList2();
 }
@@ -1285,12 +1351,15 @@ function clearA(){
 function calcQ(n){
   var food=n===1?selA:selB;
   if(!food) return;
-  var g=parseInt(document.getElementById('q'+n).value)||100;
+  var mode=n===1?qMode1:qMode2;
+  var g=gramsOf(n);
   var m=mac(food,g);
   document.getElementById('qk'+n).textContent=m.kcal;
   document.getElementById('qp'+n).textContent=m.p+'g';
   document.getElementById('qc'+n).textContent=m.c+'g';
   document.getElementById('qf'+n).textContent=m.f+'g';
+  var conv=document.getElementById('qConv'+n);
+  if(conv) conv.textContent = mode==='un' ? ('≈ '+g+' g') : (food.u ? ('≈ '+(Math.round(g/food.u*10)/10)+' '+(food.un||'un')) : '');
   if(selA&&selB) renderCompare();
 }
 
@@ -1315,7 +1384,10 @@ function pickB(i){
   document.getElementById('ban2e').textContent=selB.e;
   document.getElementById('ban2t').textContent=selB.n;
   document.getElementById('cmpWrap').style.display='';
-  document.getElementById('q2').value=document.getElementById('q1').value;
+  setupQMode(2,selB);
+  var gA=gramsOf(1);
+  var raw2 = qMode2==='un' ? Math.max(0.5,Math.round((gA/selB.u)*2)/2) : gA;
+  document.getElementById('q2').value=raw2;
   calcQ(2);
   renderCompare();
 }
@@ -1332,8 +1404,8 @@ function clearB(){
 // COMPARE
 function renderCompare(){
   if(!selA||!selB) return;
-  var g1=parseInt(document.getElementById('q1').value)||100;
-  var g2=parseInt(document.getElementById('q2').value)||100;
+  var g1=gramsOf(1);
+  var g2=gramsOf(2);
   var mA=mac(selA,g1), mB=mac(selB,g2);
   var diff=Math.round((mB.kcal-mA.kcal)*10)/10;
   var pct=mA.kcal>0?Math.round(Math.abs(diff)/mA.kcal*100):0;
@@ -1385,15 +1457,16 @@ function renderCompare(){
 // SAVE SUB
 function saveSub(){
   if(!selA||!selB) return;
-  var g1=parseInt(document.getElementById('q1').value)||100;
-  var g2=parseInt(document.getElementById('q2').value)||100;
+  var g1=gramsOf(1), g2=gramsOf(2);
   var mA=mac(selA,g1), mB=mac(selB,g2);
+  var uq1=qMode1==='un'?parseFloat(document.getElementById('q1').value)||1:null;
+  var uq2=qMode2==='un'?parseFloat(document.getElementById('q2').value)||1:null;
   hist.unshift({
     id:Date.now(),
     date:new Date().toLocaleString('pt-BR'),
     student:localStorage.getItem('rf_student_name')||'',
-    fA:{n:selA.n,e:selA.e,g:g1,kcal:mA.kcal},
-    fB:{n:selB.n,e:selB.e,g:g2,kcal:mB.kcal},
+    fA:{n:selA.n,e:selA.e,g:g1,kcal:mA.kcal,uq:uq1,un:uq1?(selA.un||'un'):null},
+    fB:{n:selB.n,e:selB.e,g:g2,kcal:mB.kcal,uq:uq2,un:uq2?(selB.un||'un'):null},
     diff:Math.round((mB.kcal-mA.kcal)*10)/10
   });
   localStorage.setItem('rf_hist',JSON.stringify(hist));
@@ -1437,22 +1510,27 @@ function pickLog(i){
   document.getElementById('listLog').innerHTML='';
   document.getElementById('sLog').value=selLog.n;
   document.getElementById('qbLog').style.display='';
-  calcQLog();
+  setupQMode(0,selLog);
 }
 function calcQLog(){
   if(!selLog) return;
-  var g=parseInt(document.getElementById('qLog').value)||100;
+  var g=gramsOf(0);
   document.getElementById('qkLog').textContent=mac(selLog,g).kcal;
+  var conv=document.getElementById('qConvLog');
+  if(conv) conv.textContent = qModeLog==='un' ? ('≈ '+g+' g') : (selLog.u ? ('≈ '+(Math.round(g/selLog.u*10)/10)+' '+(selLog.un||'un')) : '');
 }
 function addLog(){
   if(!selLog) return;
-  var g=parseInt(document.getElementById('qLog').value)||100;
+  var g=gramsOf(0);
   var m=mac(selLog,g);
+  var uq=qModeLog==='un'?parseFloat(document.getElementById('qLog').value)||1:null;
   dailyLog.push({
     id:Date.now(),
     food:selLog,
     g:g,
     m:m,
+    uq:uq,
+    un:uq?(selLog.un||'un'):null,
     time:new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})
   });
   localStorage.setItem('rf_log_'+TODAY,JSON.stringify(dailyLog));
@@ -1520,7 +1598,7 @@ function renderLog(){
       +'<div class="li-emoji">'+item.food.e+'</div>'
       +'<div class="li-body">'
       +'<div class="li-name">'+item.food.n+'</div>'
-      +'<div class="li-sub">'+item.g+'g · '+item.time+'</div>'
+      +'<div class="li-sub">'+qtyLabel(item)+' · '+item.time+'</div>'
       +'</div>'
       +'<div class="li-kcal">'+item.m.kcal+'<small>kcal</small></div>'
       +'<button class="li-rm" onclick="removeLog('+item.id+')">×</button>'
@@ -1626,6 +1704,9 @@ function calcPlan(){
 }
 
 // HISTORY
+function qtyLabel(item){
+  return item.uq ? (item.uq+' '+item.un+' ('+item.g+'g)') : (item.g+'g');
+}
 function renderHist(){
   var el=document.getElementById('histList');
   if(!hist.length){
@@ -1645,11 +1726,11 @@ function renderHist(){
       +'</div>'
       +'<div class="hfood-row"><div class="hfood-emoji">'+h.fA.e+'</div>'
       +'<div class="hfood-info"><div class="hfood-name">'+h.fA.n+'</div>'
-      +'<div class="hfood-meta">'+h.fA.g+'g · '+h.fA.kcal+' kcal</div></div></div>'
+      +'<div class="hfood-meta">'+qtyLabel(h.fA)+' · '+h.fA.kcal+' kcal</div></div></div>'
       +'<div class="harrow">↓ substituído por</div>'
       +'<div class="hfood-row"><div class="hfood-emoji">'+h.fB.e+'</div>'
       +'<div class="hfood-info"><div class="hfood-name">'+h.fB.n+'</div>'
-      +'<div class="hfood-meta">'+h.fB.g+'g · '+h.fB.kcal+' kcal</div></div></div>'
+      +'<div class="hfood-meta">'+qtyLabel(h.fB)+' · '+h.fB.kcal+' kcal</div></div></div>'
       +'<div class="hcard-foot">'
       +'<span class="hdiff '+cls+'">'+lbl+'</span>'
       +'<button class="hdel" onclick="delHist('+h.id+')">🗑 Excluir</button>'
