@@ -294,7 +294,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;backgrou
 </div>
 <!-- TAB: SUBSTITUIÇÕES -->
 <div id="tab-sub">
-  <span class="slabel">Passo 1 — Alimento original</span>
+  <span class="slabel">Passo 1 — Refeição original</span>
+  <div id="mealAList"></div>
   <div class="sbox" id="sb1">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
     <input id="s1" type="search" placeholder="Buscar alimento TACO…" autocomplete="off" autocorrect="off" oninput="onS1()"/>
@@ -302,6 +303,10 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;backgrou
   <div id="cats1" class="ftags"></div>
   <div id="list1"></div>
   <div id="qb1" class="qbox" style="display:none">
+    <div class="banner" id="ban1" style="margin-bottom:.875rem">
+      <div class="banner-info"><span class="banner-emoji" id="ban1e"></span><span class="banner-text" id="ban1t"></span></div>
+      <button class="banner-btn" onclick="cancelStage(1)">Cancelar</button>
+    </div>
     <div class="qmode-row" id="qModeRow1" style="display:none">
       <button type="button" class="qmode-btn" id="qModeG1" onclick="setQMode(1,'g')">⚖️ Gramas</button>
       <button type="button" class="qmode-btn" id="qModeU1" onclick="setQMode(1,'un')">🔢 Unidade</button>
@@ -328,29 +333,27 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;backgrou
       <div class="qm"><div class="qmv" id="qc1">—</div><div class="qmn">Carboidrato</div></div>
       <div class="qm"><div class="qmv" id="qf1">—</div><div class="qmn">Gordura</div></div>
     </div>
+    <button class="btn-brand" onclick="addToMeal(1)" style="margin-top:10px">+ Adicionar à refeição</button>
   </div>
+  <button class="btn-ghost" id="goStep2Btn" onclick="goStep2()" style="display:none">Avançar para Passo 2 →</button>
+
   <div id="swDiv" class="swap-divider" style="display:none">
     <div class="swap-line"></div><div class="swap-icon">🔁</div><div class="swap-line"></div>
   </div>
   <div id="step2" style="display:none">
-    <div class="banner" id="ban1">
-      <div class="banner-info"><span class="banner-emoji" id="ban1e"></span><span class="banner-text" id="ban1t"></span></div>
-      <button class="banner-btn" onclick="clearA()">Trocar</button>
-    </div>
-    <span class="slabel">Passo 2 — Escolha o substituto</span>
+    <span class="slabel">Passo 2 — Refeição substituta</span>
+    <div id="mealBList"></div>
     <div class="sbox" id="sb2">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
       <input id="s2" type="search" placeholder="Buscar substituto…" autocomplete="off" autocorrect="off" oninput="onS2()"/>
     </div>
     <div id="cats2" class="ftags"></div>
     <div id="list2"></div>
-  </div>
-  <div id="cmpWrap" style="display:none">
-    <div class="banner" id="ban2" style="margin-top:.875rem">
-      <div class="banner-info"><span class="banner-emoji" id="ban2e"></span><span class="banner-text" id="ban2t"></span></div>
-      <button class="banner-btn" onclick="clearB()">Trocar</button>
-    </div>
-    <div id="qb2" class="qbox">
+    <div id="qb2" class="qbox" style="display:none">
+      <div class="banner" id="ban2" style="margin-bottom:.875rem">
+        <div class="banner-info"><span class="banner-emoji" id="ban2e"></span><span class="banner-text" id="ban2t"></span></div>
+        <button class="banner-btn" onclick="cancelStage(2)">Cancelar</button>
+      </div>
       <div class="qmode-row" id="qModeRow2" style="display:none">
         <button type="button" class="qmode-btn" id="qModeG2" onclick="setQMode(2,'g')">⚖️ Gramas</button>
         <button type="button" class="qmode-btn" id="qModeU2" onclick="setQMode(2,'un')">🔢 Unidade</button>
@@ -377,10 +380,13 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;backgrou
         <div class="qm"><div class="qmv" id="qc2">—</div><div class="qmn">Carboidrato</div></div>
         <div class="qm"><div class="qmv" id="qf2">—</div><div class="qmn">Gordura</div></div>
       </div>
+      <button class="btn-brand" onclick="addToMeal(2)" style="margin-top:10px">+ Adicionar à refeição</button>
     </div>
+  </div>
+  <div id="cmpWrap" style="display:none">
     <div id="cmpResult"></div>
     <button class="btn-brand" onclick="saveSub()" style="margin-top:.875rem">💾 Salvar no Histórico</button>
-    <button class="btn-ghost" onclick="clearSub()">✖ Nova substituição</button>
+    <button class="btn-ghost" onclick="clearSub()">✖ Nova comparação</button>
   </div>
 </div>
 <!-- TAB: DIÁRIO -->
@@ -402,6 +408,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;backgrou
       <div class="tb-m"><span class="tb-mv" id="tbF">0g</span><span class="tb-mn">Gord</span></div>
     </div>
   </div>
+  <span class="slabel">Refeição</span>
+  <div id="mealPicker" class="ftags"></div>
   <span class="slabel">Adicionar ao diário</span>
   <div class="sbox" id="sbLog">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
@@ -1129,12 +1137,37 @@ var qSpoon1='sopa', qSpoon2='sopa', qSpoonLog='sopa';
 var showAll1=false, showAll2=false, showAllLog=false;
 var q1Str='', q2Str='', sLogStr='';
 var catF1='', catF2='';
+var mealA=[], mealB=[];
 var hist = JSON.parse(localStorage.getItem('rf_hist')||'[]');
 var dailyLog = [];
 var dailyGoal = parseInt(localStorage.getItem('rf_daily_goal')||'0');
 var TODAY = new Date().toDateString();
 var stored = localStorage.getItem('rf_log_'+TODAY);
 if(stored) dailyLog = JSON.parse(stored);
+
+// MEALS
+var MEALS=[
+  {id:'cafe',label:'☀️ Café da manhã'},
+  {id:'lancheM',label:'🍎 Lanche da manhã'},
+  {id:'almoco',label:'🍽️ Almoço'},
+  {id:'lancheT',label:'🍪 Lanche da tarde'},
+  {id:'jantar',label:'🌙 Jantar'},
+  {id:'ceia',label:'🌃 Ceia'}
+];
+function mealLabel(id){
+  var m=MEALS.filter(function(x){return x.id===id;})[0];
+  return m?m.label:'🍴 Outros';
+}
+function defaultMealByHour(){
+  var h=new Date().getHours();
+  if(h<10) return 'cafe';
+  if(h<11) return 'lancheM';
+  if(h<15) return 'almoco';
+  if(h<18) return 'lancheT';
+  if(h<21) return 'jantar';
+  return 'ceia';
+}
+var currentMeal=defaultMealByHour();
 
 // long-press stepper
 var _adjT=null, _adjI=null;
@@ -1166,6 +1199,7 @@ window.addEventListener('DOMContentLoaded',function(){
   if(dailyGoal) document.getElementById('dgInput').value=dailyGoal;
   buildCats('cats1');
   buildCats('cats2');
+  buildMealPicker();
   renderList1();
   renderLog();
   renderHist();
@@ -1346,6 +1380,20 @@ function setCat(btn,cat,containerId){
   else{catF2=cat;showAll2=false;renderList2();}
 }
 
+// MEAL PICKER (Diário)
+function buildMealPicker(){
+  var el=document.getElementById('mealPicker');
+  var html='';
+  for(var i=0;i<MEALS.length;i++){
+    html+='<button class="ftag'+(MEALS[i].id===currentMeal?' on':'')+'" onclick="setMeal(\''+MEALS[i].id+'\')">'+MEALS[i].label+'</button>';
+  }
+  el.innerHTML=html;
+}
+function setMeal(id){
+  currentMeal=id;
+  buildMealPicker();
+}
+
 // FOOD CARD HTML
 function cardHTML(f,idx,clickFn){
   return '<div class="fcard" onclick="'+clickFn+'('+idx+')">'
@@ -1354,20 +1402,6 @@ function cardHTML(f,idx,clickFn){
     +'<div class="fcal">'+(f.est?'~':'')+f.cal+'<small>kcal/100g</small></div>'
     +'</div>';
 }
-function swapCardHTML(f,idx){
-  var calA=selA?selA.cal:0;
-  var diff=f.cal-calA;
-  var cls=diff<0?'neg':diff>0?'pos':'zero';
-  var lbl=diff===0?'= igual':diff<0?'−'+Math.abs(diff)+' kcal':'+'+diff+' kcal';
-  return '<div class="scard" onclick="pickB('+idx+')">'
-    +'<div class="femoji">'+f.e+'</div>'
-    +'<div style="flex:1;min-width:0"><div class="sc-name">'+f.n+'</div><div class="sc-meta">'+catLabel(f.g)+(f.est?' · valor estimado':'')+'</div></div>'
-    +'<div style="text-align:right;flex-shrink:0">'
-    +'<div class="sc-diff '+cls+'">'+lbl+'</div>'
-    +'<div style="font-size:10px;color:var(--text4)">'+(f.est?'~':'')+f.cal+' kcal/100g</div>'
-    +'</div></div>';
-}
-
 // LIST 1
 function onS1(){q1Str=document.getElementById('s1').value;showAll1=false;renderList1();}
 function renderList1(){
@@ -1388,26 +1422,99 @@ function pickA(i){
   document.getElementById('cats1').style.display='none';
   document.getElementById('list1').innerHTML='';
   document.getElementById('qb1').style.display='';
-  document.getElementById('swDiv').style.display='';
-  document.getElementById('step2').style.display='';
   document.getElementById('ban1e').textContent=selA.e;
   document.getElementById('ban1t').textContent=selA.n;
   setupQMode(1,selA);
+}
+function cancelStage(which){
+  if(which===1){
+    selA=null;
+    document.getElementById('sb1').style.display='';
+    document.getElementById('cats1').style.display='';
+    document.getElementById('s1').value=''; q1Str='';
+    document.getElementById('qb1').style.display='none';
+    document.getElementById('list1').innerHTML='';
+    renderList1();
+  } else {
+    selB=null;
+    document.getElementById('sb2').style.display='';
+    document.getElementById('cats2').style.display='';
+    document.getElementById('s2').value=''; q2Str='';
+    document.getElementById('qb2').style.display='none';
+    document.getElementById('list2').innerHTML='';
+    renderList2();
+  }
+}
+function goStep2(){
+  document.getElementById('swDiv').style.display='';
+  document.getElementById('step2').style.display='';
   buildCats('cats2');
   renderList2();
 }
-function clearA(){
-  selA=null; selB=null;
-  document.getElementById('sb1').style.display='';
-  document.getElementById('cats1').style.display='';
-  document.getElementById('s1').value=''; q1Str=''; catF1='';
-  document.getElementById('qb1').style.display='none';
-  document.getElementById('swDiv').style.display='none';
-  document.getElementById('step2').style.display='none';
-  document.getElementById('cmpWrap').style.display='none';
-  document.getElementById('list1').innerHTML='';
-  buildCats('cats1');
-  renderList1();
+
+// MEAL BUILDING (Substituir)
+function mealTotal(arr){
+  var t={kcal:0,p:0,c:0,f:0};
+  for(var i=0;i<arr.length;i++){ t.kcal+=arr[i].m.kcal; t.p+=arr[i].m.p; t.c+=arr[i].m.c; t.f+=arr[i].m.f; }
+  t.kcal=Math.round(t.kcal*10)/10; t.p=Math.round(t.p*10)/10; t.c=Math.round(t.c*10)/10; t.f=Math.round(t.f*10)/10;
+  return t;
+}
+function mealSummaryLabel(arr){
+  if(!arr.length) return '';
+  if(arr.length===1) return arr[0].food.e+' '+arr[0].food.n;
+  return '🍽️ Refeição ('+arr.length+' itens)';
+}
+function addToMeal(which){
+  var food=which===1?selA:selB;
+  if(!food) return;
+  var mode=which===1?qMode1:qMode2;
+  var spoon=which===1?qSpoon1:qSpoon2;
+  var g=gramsOf(which);
+  var m=mac(food,g);
+  var uq=mode!=='g'?(parseFloat(document.getElementById('q'+which).value)||1):null;
+  var uLbl=mode==='un'?(food.un||'un'):mode==='colher'?spoonLabel(spoon):null;
+  var item={id:Date.now(),food:food,g:g,m:m,uq:uq,un:uLbl};
+  if(which===1) mealA.push(item); else mealB.push(item);
+  cancelStage(which);
+  renderMealList(which);
+  document.getElementById('goStep2Btn').style.display=mealA.length?'':'none';
+  renderCompare();
+  showToast('✅ Adicionado à refeição!');
+}
+function renderMealList(which){
+  var arr=which===1?mealA:mealB;
+  var el=document.getElementById(which===1?'mealAList':'mealBList');
+  if(!arr.length){ el.innerHTML=''; return; }
+  var tot=mealTotal(arr);
+  var html='<div class="hist-hdr">'
+    +'<span class="slabel" style="margin-bottom:0">'+(which===1?'Refeição original':'Refeição substituta')+' ('+arr.length+' '+(arr.length===1?'item':'itens')+')</span>'
+    +'<button class="hdel" onclick="clearMeal('+which+')">Limpar</button>'
+    +'</div>';
+  for(var i=0;i<arr.length;i++){
+    var it=arr[i];
+    html+='<div class="log-item">'
+      +'<div class="li-emoji">'+it.food.e+'</div>'
+      +'<div class="li-body"><div class="li-name">'+it.food.n+'</div><div class="li-sub">'+qtyLabel(it)+'</div></div>'
+      +'<div class="li-kcal">'+it.m.kcal+'<small>kcal</small></div>'
+      +'<button class="li-rm" onclick="removeMealItem('+which+','+it.id+')">×</button>'
+      +'</div>';
+  }
+  html+='<div style="text-align:right;font-size:13px;font-weight:700;color:#C40A00;margin:6px 2px 4px">Subtotal: '+tot.kcal+' kcal</div>';
+  el.innerHTML=html;
+}
+function removeMealItem(which,id){
+  if(which===1) mealA=mealA.filter(function(x){return x.id!==id;});
+  else mealB=mealB.filter(function(x){return x.id!==id;});
+  renderMealList(which);
+  if(which===1) document.getElementById('goStep2Btn').style.display=mealA.length?'':'none';
+  renderCompare();
+}
+function clearMeal(which){
+  if(!confirm('Remover todos os itens desta refeição?')) return;
+  if(which===1) mealA=[]; else mealB=[];
+  renderMealList(which);
+  if(which===1) document.getElementById('goStep2Btn').style.display='none';
+  renderCompare();
 }
 function convText(which,food,g,mode){
   if(mode==='un'||mode==='colher') return '≈ '+g+' g';
@@ -1427,55 +1534,39 @@ function calcQ(n){
   document.getElementById('qf'+n).textContent=m.f+'g';
   var conv=document.getElementById('qConv'+n);
   if(conv) conv.textContent = convText(n,food,g,mode);
-  if(selA&&selB) renderCompare();
 }
 
 // LIST 2
 function onS2(){q2Str=document.getElementById('s2').value;showAll2=false;renderList2();}
 function renderList2(){
-  if(!selA||selB) return;
+  if(selB) return;
   var el=document.getElementById('list2');
-  var res=searchTACO(q2Str,catF2).filter(function(f){return f!==selA;});
+  var res=searchTACO(q2Str,catF2);
   if(!res.length){el.innerHTML='<div class="empty"><div class="empty-icon">🔍</div><p>Nenhum alimento encontrado</p></div>';return;}
   var shown=showAll2?res:res.slice(0,8);
   var html='';
-  for(var i=0;i<shown.length;i++) html+=swapCardHTML(shown[i],TACO.indexOf(shown[i]));
+  for(var i=0;i<shown.length;i++) html+=cardHTML(shown[i],TACO.indexOf(shown[i]),'pickB');
   if(!showAll2&&res.length>8) html+='<button class="more-btn" onclick="showAll2=true;renderList2()">Ver mais '+(res.length-8)+' alimentos ↓</button>';
   el.innerHTML=html;
 }
 function pickB(i){
   selB=TACO[i];
+  document.getElementById('s2').value=selB.n;
   document.getElementById('sb2').style.display='none';
   document.getElementById('cats2').style.display='none';
   document.getElementById('list2').innerHTML='';
+  document.getElementById('qb2').style.display='';
   document.getElementById('ban2e').textContent=selB.e;
   document.getElementById('ban2t').textContent=selB.n;
-  document.getElementById('cmpWrap').style.display='';
   setupQMode(2,selB);
-  var gA=gramsOf(1);
-  var raw2 = gA;
-  if(qMode2==='un') raw2=Math.max(0.5,Math.round((gA/selB.u)*2)/2);
-  else if(qMode2==='colher') raw2=Math.max(0.5,Math.round((gA/spoonGrams(selB,qSpoon2))*2)/2);
-  document.getElementById('q2').value=raw2;
-  calcQ(2);
-  renderCompare();
-}
-function clearB(){
-  selB=null;
-  document.getElementById('sb2').style.display='';
-  document.getElementById('cats2').style.display='';
-  document.getElementById('cmpWrap').style.display='none';
-  document.getElementById('list2').innerHTML='';
-  buildCats('cats2');
-  renderList2();
 }
 
 // COMPARE
 function renderCompare(){
-  if(!selA||!selB) return;
-  var g1=gramsOf(1);
-  var g2=gramsOf(2);
-  var mA=mac(selA,g1), mB=mac(selB,g2);
+  var wrap=document.getElementById('cmpWrap');
+  if(!mealA.length||!mealB.length){ wrap.style.display='none'; return; }
+  wrap.style.display='';
+  var mA=mealTotal(mealA), mB=mealTotal(mealB);
   var diff=Math.round((mB.kcal-mA.kcal)*10)/10;
   var pct=mA.kcal>0?Math.round(Math.abs(diff)/mA.kcal*100):0;
   var save=diff<0, same=diff===0;
@@ -1483,7 +1574,7 @@ function renderCompare(){
   function barRow(va,vb,maxV,unit){
     var pa=Math.round(va/maxV*100), pb=Math.round(vb/maxV*100);
     return '<div class="cr-row">'
-      +'<div class="cr-lblrow"><span>'+selA.e+' '+va+unit+'</span><span>'+selB.e+' '+vb+unit+'</span></div>'
+      +'<div class="cr-lblrow"><span>🅰️ '+va+unit+'</span><span>🅱️ '+vb+unit+'</span></div>'
       +'<div class="cr-bar"><div class="cr-fill fill-a" style="width:'+pa+'%"></div></div>'
       +'<div class="cr-bar"><div class="cr-fill fill-b" style="width:'+pb+'%"></div></div>'
       +'</div>';
@@ -1493,22 +1584,23 @@ function renderCompare(){
   var kgM=(monthly/7700).toFixed(2);
   var sumCls=same?'same':save?'save':'gain';
   var sumVal=same?'±0':save?'−'+Math.abs(diff):'+'+diff;
-  var sumLbl=same?'Equivalente calórico':save?'economizadas por porção ('+pct+'% a menos)':'a mais por porção ('+pct+'% a mais)';
+  var sumLbl=same?'Equivalente calórico':save?'economizadas na refeição ('+pct+'% a menos)':'a mais na refeição ('+pct+'% a mais)';
   var ecoSign=save?'−':diff>0?'+':'';
   var pesoSign=save?'▼ −':'▲ +';
-  var estNote=(selA.est||selB.est)
+  var hasEst=mealA.concat(mealB).some(function(it){return it.food.est;});
+  var estNote=hasEst
     ?'<div style="font-size:11px;color:var(--text3);margin-top:10px;padding-top:10px;border-top:1px solid var(--border3);line-height:1.5">⚠️ Itens marcados como <b>livre/industrializado</b> usam valores médios estimados — a composição real pode variar conforme marca, receita e modo de preparo.</div>'
     :'';
   document.getElementById('cmpResult').innerHTML=
     '<div class="cr-box">'
-    +'<div class="cr-title">Comparação por porção</div>'
+    +'<div class="cr-title">Comparação da refeição</div>'
     +barRow(mA.kcal,mB.kcal,maxOf(mA.kcal,mB.kcal),' kcal')
     +barRow(mA.p,mB.p,maxOf(mA.p,mB.p),'g prot')
     +barRow(mA.c,mB.c,maxOf(mA.c,mB.c),'g carb')
     +barRow(mA.f,mB.f,maxOf(mA.f,mB.f),'g gord')
     +'<div class="cr-legend">'
-    +'<div class="cr-leg-item"><div class="cr-leg-dot" style="background:#C40A00"></div><span>'+selA.n+'</span></div>'
-    +'<div class="cr-leg-item"><div class="cr-leg-dot" style="background:#1a9c5c"></div><span>'+selB.n+'</span></div>'
+    +'<div class="cr-leg-item"><div class="cr-leg-dot" style="background:#C40A00"></div><span>🅰️ '+mealSummaryLabel(mealA)+'</span></div>'
+    +'<div class="cr-leg-item"><div class="cr-leg-dot" style="background:#1a9c5c"></div><span>🅱️ '+mealSummaryLabel(mealB)+'</span></div>'
     +'</div>'
     +'<div class="cr-summary '+sumCls+'">'
     +'<div class="cr-sum-val">'+sumVal+' kcal</div>'
@@ -1525,34 +1617,37 @@ function renderCompare(){
 
 // SAVE SUB
 function saveSub(){
-  if(!selA||!selB) return;
-  var g1=gramsOf(1), g2=gramsOf(2);
-  var mA=mac(selA,g1), mB=mac(selB,g2);
-  var uq1=qMode1!=='g'?(parseFloat(document.getElementById('q1').value)||1):null;
-  var uq2=qMode2!=='g'?(parseFloat(document.getElementById('q2').value)||1):null;
-  var uLbl1=qMode1==='un'?(selA.un||'un'):qMode1==='colher'?spoonLabel(qSpoon1):null;
-  var uLbl2=qMode2==='un'?(selB.un||'un'):qMode2==='colher'?spoonLabel(qSpoon2):null;
+  if(!mealA.length||!mealB.length) return;
+  var mA=mealTotal(mealA), mB=mealTotal(mealB);
+  function serialize(arr){
+    return arr.map(function(it){return {n:it.food.n,e:it.food.e,g:it.g,kcal:it.m.kcal,uq:it.uq,un:it.un};});
+  }
   hist.unshift({
     id:Date.now(),
     date:new Date().toLocaleString('pt-BR'),
     student:localStorage.getItem('rf_student_name')||'',
-    fA:{n:selA.n,e:selA.e,g:g1,kcal:mA.kcal,uq:uq1,un:uLbl1},
-    fB:{n:selB.n,e:selB.e,g:g2,kcal:mB.kcal,uq:uq2,un:uLbl2},
+    mealA:serialize(mealA), mealAKcal:mA.kcal,
+    mealB:serialize(mealB), mealBKcal:mB.kcal,
     diff:Math.round((mB.kcal-mA.kcal)*10)/10
   });
   localStorage.setItem('rf_hist',JSON.stringify(hist));
-  showToast('✅ Substituição salva!');
+  showToast('✅ Comparação salva no histórico!');
 }
 function clearSub(){
-  selA=null; selB=null;
+  selA=null; selB=null; mealA=[]; mealB=[];
   document.getElementById('sb1').style.display='';
   document.getElementById('cats1').style.display='';
   document.getElementById('s1').value=''; q1Str=''; catF1=''; q2Str=''; catF2='';
   document.getElementById('qb1').style.display='none';
+  document.getElementById('qb2').style.display='none';
   document.getElementById('swDiv').style.display='none';
   document.getElementById('step2').style.display='none';
   document.getElementById('cmpWrap').style.display='none';
+  document.getElementById('goStep2Btn').style.display='none';
   document.getElementById('list1').innerHTML='';
+  document.getElementById('list2').innerHTML='';
+  document.getElementById('mealAList').innerHTML='';
+  document.getElementById('mealBList').innerHTML='';
   buildCats('cats1');
   renderList1();
 }
@@ -1603,6 +1698,7 @@ function addLog(){
     m:m,
     uq:uq,
     un:uLbl,
+    meal:currentMeal,
     time:new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})
   });
   localStorage.setItem('rf_log_'+TODAY,JSON.stringify(dailyLog));
@@ -1663,10 +1759,8 @@ function renderLog(){
   } else {
     ps.style.display='none';
   }
-  var html='';
-  for(var j=0;j<dailyLog.length;j++){
-    var item=dailyLog[j];
-    html+='<div class="log-item">'
+  function logItemHTML(item){
+    return '<div class="log-item">'
       +'<div class="li-emoji">'+item.food.e+'</div>'
       +'<div class="li-body">'
       +'<div class="li-name">'+item.food.n+'</div>'
@@ -1675,6 +1769,27 @@ function renderLog(){
       +'<div class="li-kcal">'+item.m.kcal+'<small>kcal</small></div>'
       +'<button class="li-rm" onclick="removeLog('+item.id+')">×</button>'
       +'</div>';
+  }
+  var order=MEALS.map(function(m){return m.id;}).concat(['outros']);
+  var groups={};
+  for(var j=0;j<dailyLog.length;j++){
+    var item=dailyLog[j];
+    var mid=item.meal&&order.indexOf(item.meal)>-1?item.meal:'outros';
+    if(!groups[mid]) groups[mid]=[];
+    groups[mid].push(item);
+  }
+  var html='';
+  for(var k=0;k<order.length;k++){
+    var mid2=order[k];
+    var items=groups[mid2];
+    if(!items||!items.length) continue;
+    var mk=0;
+    for(var n=0;n<items.length;n++) mk+=items[n].m.kcal;
+    html+='<div class="hist-hdr" style="margin-top:.75rem">'
+      +'<span class="slabel" style="margin-bottom:0">'+mealLabel(mid2)+'</span>'
+      +'<span style="font-weight:800;color:#C40A00;font-size:14px">'+Math.round(mk*10)/10+' kcal</span>'
+      +'</div>';
+    for(var p=0;p<items.length;p++) html+=logItemHTML(items[p]);
   }
   el.innerHTML=html;
 }
@@ -1779,6 +1894,17 @@ function calcPlan(){
 function qtyLabel(item){
   return item.uq ? (item.uq+' '+item.un+' ('+item.g+'g)') : (item.g+'g');
 }
+function histFoodRow(f){
+  return '<div class="hfood-row"><div class="hfood-emoji">'+f.e+'</div>'
+    +'<div class="hfood-info"><div class="hfood-name">'+f.n+'</div>'
+    +'<div class="hfood-meta">'+qtyLabel(f)+' · '+f.kcal+' kcal</div></div></div>';
+}
+function histMealHTML(items,totalKcal){
+  var html='';
+  for(var i=0;i<items.length;i++) html+=histFoodRow(items[i]);
+  if(items.length>1) html+='<div style="text-align:right;font-size:12px;font-weight:700;color:#C40A00;margin:2px 2px 4px">Total: '+totalKcal+' kcal</div>';
+  return html;
+}
 function renderHist(){
   var el=document.getElementById('histList');
   if(!hist.length){
@@ -1791,18 +1917,16 @@ function renderHist(){
     var d=h.diff;
     var cls=d<0?'save':d>0?'over':'same';
     var lbl=d<0?'−'+Math.abs(d)+' kcal economizadas':d>0?'+'+d+' kcal a mais':'Sem diferença calórica';
+    var rowsA=Array.isArray(h.mealA)?histMealHTML(h.mealA,h.mealAKcal):histFoodRow(h.fA);
+    var rowsB=Array.isArray(h.mealB)?histMealHTML(h.mealB,h.mealBKcal):histFoodRow(h.fB);
     html+='<div class="hcard">'
       +'<div class="hcard-top">'
       +(h.student?'<span class="hstudent">👤 '+h.student+'</span>':'')
       +'<span class="hdate">'+h.date+'</span>'
       +'</div>'
-      +'<div class="hfood-row"><div class="hfood-emoji">'+h.fA.e+'</div>'
-      +'<div class="hfood-info"><div class="hfood-name">'+h.fA.n+'</div>'
-      +'<div class="hfood-meta">'+qtyLabel(h.fA)+' · '+h.fA.kcal+' kcal</div></div></div>'
+      +rowsA
       +'<div class="harrow">↓ substituído por</div>'
-      +'<div class="hfood-row"><div class="hfood-emoji">'+h.fB.e+'</div>'
-      +'<div class="hfood-info"><div class="hfood-name">'+h.fB.n+'</div>'
-      +'<div class="hfood-meta">'+qtyLabel(h.fB)+' · '+h.fB.kcal+' kcal</div></div></div>'
+      +rowsB
       +'<div class="hcard-foot">'
       +'<span class="hdiff '+cls+'">'+lbl+'</span>'
       +'<button class="hdel" onclick="delHist('+h.id+')">🗑 Excluir</button>'
